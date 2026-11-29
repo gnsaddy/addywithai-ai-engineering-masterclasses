@@ -1,0 +1,33 @@
+Real output from the cloud test machine (4 vCPU Linux, Python 3, rustc 1.97.0), 2026-11-29.
+
+$ rustc borrow.rs
+error[E0505]: cannot move out of `order` because it is borrowed
+ --> borrow.rs:8:10  (borrow at line 6, used later at line 10)
+
+$ rustc race.rs
+error[E0373]: closure may outlive the current function, but it borrows `hits`, which is owned by the current function
+error[E0503]: cannot use `hits` because it was mutably borrowed
+error[E0502]: cannot borrow `hits` as immutable because it is also borrowed as mutable
+error: aborting due to 3 previous errors
+
+$ rustc -O race_fixed.rs && ./race_fixed
+hits = 4000
+
+$ rustc -O features.rs && ./features
+loaded 60 features
+rejected new file: 260 features, limit is 200; keeping last good config
+serving with 60 features
+thread 'main' panicked at features.rs:34:28:
+called `Result::unwrap()` on an `Err` value: "260 features, limit is 200"
+(exit code 101)
+
+$ python make_logs.py
+wrote 2,000,000 lines to access.log
+$ rustc -O --crate-type cdylib --crate-name fastlog fastlog/src/lib.rs
+$ python demo.py
+log: 2,000,000 lines, 57 MB
+python   errors=60,109 slow=892,791  503 ms
+rust     errors=60,109 slow=892,791  84 ms
+same answer: True
+speed-up: 6.0x on this machine
+(other runs: 5.4x to 6.0x; your numbers will differ)

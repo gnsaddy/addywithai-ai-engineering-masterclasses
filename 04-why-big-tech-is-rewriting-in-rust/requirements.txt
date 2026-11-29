@@ -1,0 +1,2 @@
+# No pip packages needed: Python standard library only (ctypes, time, random).
+# Rust: install the stable toolchain from https://rustup.rs (rustc is enough, no crates).
