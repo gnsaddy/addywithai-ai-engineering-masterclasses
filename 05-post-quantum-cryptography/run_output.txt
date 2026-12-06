@@ -1,0 +1,33 @@
+$ python kem_demo.py
+public key (ek): 1184 bytes   private key (dk): 2400 bytes
+ciphertext:      1088 bytes   shared secret:    32 bytes
+Alice key: 40f4756bd400d9366d4c5746...
+Bob key:   40f4756bd400d9366d4c5746...
+same key: True
+time (pure Python): keygen 17 ms, encaps 18 ms, decaps 15 ms
+tampered ciphertext gives same key: False
+
+$ python hybrid_demo.py
+client and server agree: True
+attacker who broke only X25519 gets the key: False
+attacker who broke only ML-KEM gets the key: False
+
+$ python crypto_inventory.py sample_app
+app.conf:4         RSA            quantum-weak
+app.conf:5         RSA            quantum-weak
+nginx.conf:4       ECDSA / P-256  quantum-weak
+nginx.conf:6       X25519 / ECDH  quantum-weak
+sign_report.py:2   Ed25519        quantum-weak
+sign_report.py:4   Ed25519        quantum-weak
+
+found 6 quantum-weak uses, 0 post-quantum uses
+Mosca: shelf life 25 + migration 3 = 28 years vs threat in 10 years
+verdict: ACT NOW (harvest now, decrypt later risk)
+
+$ python pq_tls_check.py cloudflare.com google.com example.org github.com wikipedia.org
+cloudflare.com         HYBRID PQ  key share 1120 bytes, decrypted EncryptedExtensions OK  (0.2s)
+google.com             HYBRID PQ  key share 1120 bytes, decrypted EncryptedExtensions OK  (0.1s)
+example.org            HYBRID PQ  key share 1120 bytes, decrypted EncryptedExtensions OK  (0.1s)
+github.com             classic only: server asked for X25519  (0.1s)
+wikipedia.org          classic only: server asked for X25519  (0.1s)
+(captured 2026-12-06T04:50Z on Windows 11, Python 3.13.2; server results change over time)
