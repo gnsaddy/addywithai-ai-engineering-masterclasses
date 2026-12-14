@@ -1,0 +1,2 @@
+# Nothing to install: Python 3.10+ standard library only (sqlite3 with FTS5 ships with Python).
+# Optional, to go further: pypdf (PDF loader), sentence-transformers (real embeddings + cross-encoder reranker).

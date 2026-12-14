@@ -1,0 +1,4 @@
+plan,storage_gb,price_inr_month,max_file_gb,devices
+Free,15,0,2,3
+Plus,200,149,10,5
+Pro,2000,499,50,unlimited

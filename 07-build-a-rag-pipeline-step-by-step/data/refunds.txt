@@ -1,0 +1,5 @@
+Refunds and cancellation
+You can cancel your plan at any time in Settings, then Plan.
+Yearly plans get a full refund if you cancel within 14 days of payment.
+Monthly plans are not refunded, but the plan stays active until the end of the month.
+Refunds reach your UPI or card in 5 to 7 working days.
